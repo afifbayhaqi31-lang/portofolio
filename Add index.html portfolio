@@ -1,0 +1,92 @@
+index.html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUHAMMAD AFIF BAYHAQI</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono&display=swap');
+        body { margin:0; padding:0; overflow:hidden; background:#0a0a0a; color:#00ffea; font-family:'Roboto Mono', monospace; }
+        canvas { position:fixed; top:0; left:0; z-index:-1; }
+        .content { position:relative; z-index:10; padding:20px; text-align:center; min-height:100vh; display:flex; flex-direction:column; justify-content:center; }
+        h1 { font-family:'Orbitron', sans-serif; font-size:2.8rem; background:linear-gradient(90deg,#00ffea,#ff00ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin:10px 0; }
+        .tag { font-size:1.4rem; margin:10px 0; opacity:0.9; }
+        nav { margin:30px 0; }
+        nav a { color:#00ffea; margin:0 15px; text-decoration:none; font-size:1.1rem; }
+        section { padding:60px 20px; }
+        .card { background:rgba(20,20,40,0.7); border:1px solid #00ffea33; margin:15px auto; padding:20px; border-radius:12px; max-width:340px; }
+    </style>
+</head>
+<body>
+    <canvas id="bg"></canvas>
+    
+    <div class="content">
+        <h1>MUHAMMAD AFIF BAYHAQI</h1>
+        <p class="tag">DESIGNER</p>
+        <nav>
+            <a href="#about">ABOUT</a>
+            <a href="#work">WORK</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+
+        <section id="about">
+            <h2>ABOUT ME</h2>
+            <p>Designer yang suka bermain dengan 3D, motion, dan pengalaman visual yang kuat.</p>
+        </section>
+
+        <section id="work">
+            <h2>WORKS</h2>
+            <div class="card"><strong>Project 1</strong><br>Deskripsi project kamu</div>
+            <div class="card"><strong>Project 2</strong><br>Deskripsi project kamu</div>
+            <div class="card"><strong>Project 3</strong><br>Deskripsi project kamu</div>
+        </section>
+
+        <section id="contact">
+            <h2>CONTACT</h2>
+            <p>@sajak.duka</p>
+        </section>
+    </div>
+
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({canvas:document.getElementById('bg'), antialias:true});
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        scene.background = new THREE.Color(0x0a0a0a);
+
+        scene.add(new THREE.AmbientLight(0x00ffea, 0.6));
+        const light = new THREE.PointLight(0xff00ff, 2.5);
+        light.position.set(20,20,20);
+        scene.add(light);
+
+        const core = new THREE.Mesh(new THREE.SphereGeometry(3.5,32,32), new THREE.MeshPhongMaterial({color:0x00ffff, emissive:0x00ffff}));
+        scene.add(core);
+
+        const cubes = [];
+        for(let i=0; i<20; i++){
+            const cube = new THREE.Mesh(new THREE.BoxGeometry(1.2,1.2,1.2), new THREE.MeshPhongMaterial({color: i%2?0x00ffea:0xff00ff}));
+            cube.position.set(Math.random()*30-15, Math.random()*20-5, Math.random()*30-20);
+            scene.add(cube);
+            cubes.push(cube);
+        }
+
+        camera.position.z = 35;
+
+        function animate(){
+            requestAnimationFrame(animate);
+            core.rotation.y += 0.005;
+            cubes.forEach(c => { c.rotation.x += 0.01; c.rotation.y += 0.015; });
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
